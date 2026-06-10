@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Abroad Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Study Abroad Planner</p>
+          <h1>Dashboard pilihan kampus luar negeri</h1>
+          <p class="hero-copy">
+            Bandingkan program, estimasi biaya, beasiswa, deadline, dan syarat bahasa dari satu tempat.
+          </p>
+        </div>
+        <div class="hero-panel" aria-label="Ringkasan dashboard">
+          <span class="hero-number" id="heroTotal">0</span>
+          <span class="hero-label">program tersedia</span>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Filter dashboard">
+        <label>
+          Cari
+          <input id="searchInput" type="search" placeholder="Universitas, negara, jurusan..." />
+        </label>
+        <label>
+          Negara
+          <select id="countryFilter">
+            <option value="all">Semua negara</option>
+          </select>
+        </label>
+        <label>
+          Bidang
+          <select id="fieldFilter">
+            <option value="all">Semua bidang</option>
+          </select>
+        </label>
+        <label>
+          Level
+          <select id="levelFilter">
+            <option value="all">Semua level</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="stats" aria-label="Statistik utama">
+        <article>
+          <span>Total Program</span>
+          <strong id="totalPrograms">0</strong>
+        </article>
+        <article>
+          <span>Rata-rata Biaya/Tahun</span>
+          <strong id="avgCost">$0</strong>
+        </article>
+        <article>
+          <span>Total Beasiswa</span>
+          <strong id="totalScholarship">$0</strong>
+        </article>
+        <article>
+          <span>Deadline Terdekat</span>
+          <strong id="nearestDeadline">-</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <h2>Program</h2>
+            <span id="resultCount">0 hasil</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Universitas</th>
+                  <th>Program</th>
+                  <th>Negara</th>
+                  <th>Biaya/Tahun</th>
+                  <th>Beasiswa</th>
+                  <th>Deadline</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="programTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="panel side-panel">
+          <div class="panel-heading">
+            <h2>Biaya per Negara</h2>
+          </div>
+          <div id="countryBars" class="bars"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
